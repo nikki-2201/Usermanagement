@@ -1,0 +1,86 @@
+<div class="layout">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar">
+        <h2 class="logo">🚀 Admin</h2>
+
+        <ul class="menu">
+            <li routerLink="/" routerLinkActive="active">Dashboard</li>
+            <li routerLink="/add" routerLinkActive="active">Add User</li>
+            <li routerLink="/reports" routerLinkActive="active">Reports</li>
+        </ul>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+
+        <div class="header">
+            <h1 *ngIf="!isReport">Admin Dashboard</h1>
+            <h1 *ngIf="isReport">📊 Reports</h1>
+
+            <button *ngIf="!isReport" routerLink="/add" class="add-btn">
+                + Add User
+            </button>
+        </div>
+
+        <!-- REPORT SECTION -->
+        <div *ngIf="isReport" class="report-cards">
+            <div class="box">
+                <h2>{{totalUsers}}</h2>
+                <p>Total Users</p>
+            </div>
+
+            <div class="box active">
+                <h2>{{activeUsers}}</h2>
+                <p>Active Users</p>
+            </div>
+
+            <div class="box inactive">
+                <h2>{{inactiveUsers}}</h2>
+                <p>Inactive Users</p>
+            </div>
+        </div>
+
+        <!-- DASHBOARD TABLE -->
+        <div *ngIf="!isReport" class="card">
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    <tr *ngFor="let user of users; let i = index">
+                        <td>{{i + 1}}</td>
+                        <td>{{user.name}}</td>
+                        <td>{{user.email}}</td>
+                        <td>{{user.phone}}</td>
+                        <td>{{user.role}}</td>
+                        <td>
+                            <span [ngClass]="user.status === 'Active' ? 'active-status' : 'inactive-status'">
+                                {{user.status}}
+                            </span>
+                        </td>
+                        <td>
+                            <button (click)="editUser(i)" class="edit-btn">Edit</button>
+                            <button (click)="deleteUser(i)" class="delete-btn">Delete</button>
+                        </td>
+                    </tr>
+
+                    <tr *ngIf="users.length === 0">
+                        <td colspan="7" class="empty">No users added yet</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
